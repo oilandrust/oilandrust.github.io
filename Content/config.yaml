@@ -1,0 +1,22 @@
+site:
+  title: "@overlii"
+  description: "Software, music, and transformation."
+  url: "https://oilandrust.github.io"
+  basePath: ""
+
+template: treasure
+
+theme:
+  preset: pearl
+  mode: light
+
+home: "Home.md"
+
+author:
+  name: "@overlii"
+  bio: "Personal site."
+  links:
+    github: "https://github.com/oilandrust"
+
+navigation:
+  - About: "About.md"

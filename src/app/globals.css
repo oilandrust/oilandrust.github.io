@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "../templates/academic/themes/latex-fonts.css";
+@import "../templates/academic/themes/slate-light.css";
+@import "../templates/academic/themes/slate-dark.css";
+@import "../templates/academic/themes/latex-light.css";
+@import "../templates/academic/themes/latex-dark.css";
+@import "../templates/academic/theme.css";
+@import "../templates/showcase/themes/ink-light.css";
+@import "../templates/showcase/themes/ink-dark.css";
+@import "../templates/showcase/theme.css";
+@import "../templates/treasure/themes/pearl-light.css";
+@import "../templates/treasure/theme.css";
+
+html {
+  font-size: calc(var(--text-base, 1rem) * var(--font-scale, 1));
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: var(--leading-body, 1.75);
+  @apply antialiased;
+}
+
+.content-figure {
+  @apply my-6;
+}
+
+.content-figure img {
+  @apply block h-auto w-full;
+}
+
+.content-figure.align-center {
+  @apply mx-auto;
+}
+
+.content-figure.align-left:not(.wrap) {
+  @apply mr-auto ml-0;
+}
+
+.content-figure.align-right:not(.wrap) {
+  @apply ml-auto mr-0;
+}
+
+.content-figure.wrap.align-left {
+  @apply float-left mt-0 mr-6 mb-4 ml-0;
+}
+
+.content-figure.wrap.align-right {
+  @apply float-right mt-0 mr-0 mb-4 ml-6;
+}
+
+.content-audio {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.content-audio-title {
+  flex: 0 1 14rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.content-audio-element {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 2.5rem;
+}
+
+.content-shorts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  align-items: flex-start;
+}
+
+.content-short {
+  flex: 1 1 10rem;
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.content-short iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.content-soundcloud {
+  margin: 1.25rem 0;
+  width: 100%;
+  max-width: 42rem;
+}
+
+.content-soundcloud iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  overflow: hidden;
+}
+
+.content-soundcloud--loading {
+  height: 166px;
+  background: color-mix(in srgb, var(--color-text, #111) 6%, transparent);
+}
+
+.content-soundcloud--fallback {
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+}
+
+.link-primary {
+  color: var(--color-primary);
+}
+
+.link-primary:hover {
+  color: var(--color-primary-hover);
+  @apply underline;
+}
