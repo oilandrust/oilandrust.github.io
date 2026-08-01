@@ -1,5 +1,5 @@
-import MarkdownRenderer from '@/components/MarkdownRenderer';
-import { getAllPageParams, getPage } from '@/lib/content/load-manifest';
+import { getAllPageParams, getPage, loadManifest } from '@/lib/content/load-manifest';
+import { getTemplate, resolveTemplateId } from '@/lib/templates/registry';
 
 export function generateStaticParams() {
   return getAllPageParams();
@@ -17,11 +17,7 @@ export default async function ContentPage({
     return <p className="text-muted">Page not found.</p>;
   }
 
-  return (
-    <article>
-      <p className="text-muted mb-2 text-sm uppercase tracking-wide">{page.section}</p>
-      <h1 className="text-heading mb-6 text-3xl font-bold">{page.title}</h1>
-      <MarkdownRenderer content={page.processedBody} />
-    </article>
-  );
+  const manifest = loadManifest();
+  const { ContentPage: TemplateContentPage } = getTemplate(resolveTemplateId(manifest));
+  return <TemplateContentPage page={page} />;
 }

@@ -2,6 +2,7 @@
   --sidebar-width: 0;
   --font-sans: 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Outfit", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --font-scale: 1;
   --text-base: 1rem;
@@ -11,6 +12,9 @@
   --leading-body: 1.7;
   --content-max-width: 48rem;
   --showcase-max: 72rem;
+  --showcase-home-max: 60rem;
+  --brand-navy: #001850;
+  --brand-blue: #1880f8;
 }
 
 [data-template="showcase"] .showcase-container {
@@ -23,8 +27,31 @@
   background: color-mix(in srgb, var(--color-bg) 92%, transparent);
 }
 
-[data-template="showcase"] .showcase-brand:hover span {
-  color: var(--color-primary);
+[data-template="showcase"] .showcase-brand:hover .showcase-brand-name-core {
+  color: var(--brand-navy);
+}
+
+[data-template="showcase"] .showcase-brand:hover .showcase-brand-name-ext {
+  color: var(--color-primary-hover);
+}
+
+[data-template="showcase"] .showcase-brand-name {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+[data-template="showcase"] .showcase-brand-name--nav {
+  font-size: 1.2rem;
+}
+
+[data-template="showcase"] .showcase-brand-name-core {
+  color: var(--brand-navy);
+}
+
+[data-template="showcase"] .showcase-brand-name-ext {
+  color: var(--brand-blue);
 }
 
 [data-template="showcase"] .showcase-nav {
@@ -63,22 +90,111 @@
   flex-shrink: 0;
 }
 
-[data-template="showcase"] .showcase-hero-demo {
+[data-template="showcase"] .showcase-hero-demo-trigger {
+  display: block;
+  flex-shrink: 0;
   width: min(100%, 28rem);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 0.75rem;
+  transition: transform 0.25s ease;
+}
+
+[data-template="showcase"] .showcase-hero-demo-trigger:hover,
+[data-template="showcase"] .showcase-hero-demo-trigger:focus-visible {
+  transform: scale(1.04);
+  outline: none;
+}
+
+[data-template="showcase"] .showcase-hero-demo {
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
   object-position: top center;
-  flex-shrink: 0;
   border-radius: 0.75rem;
   border: 1px solid var(--color-border);
   background: var(--color-bg-elevated);
   box-shadow: 0 18px 40px color-mix(in srgb, var(--color-text) 8%, transparent);
+  pointer-events: none;
+}
+
+[data-template="showcase"] .showcase-hero-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+[data-template="showcase"] .showcase-hero-lightbox-image {
+  display: block;
+  max-width: min(96vw, 72rem);
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--color-text) 18%, transparent);
+  cursor: default;
+}
+
+[data-template="showcase"] .showcase-hero-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+[data-template="showcase"] .showcase-hero-lightbox-close:hover {
+  background: var(--color-bg-alt);
 }
 
 [data-template="showcase"] .showcase-hero-copy {
   min-width: 0;
-  max-width: 36rem;
+  max-width: 40rem;
+}
+
+[data-template="showcase"] .showcase-hero-title {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+[data-template="showcase"] .showcase-hero-description {
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  line-height: 1.45;
+}
+
+[data-template="showcase"] .showcase-hero-accent {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 @media (min-width: 768px) {
@@ -94,13 +210,13 @@
     width: min(42%, 22rem);
   }
 
-  [data-template="showcase"] .showcase-hero-demo {
+  [data-template="showcase"] .showcase-hero-demo-trigger {
     width: min(50%, 32rem);
   }
 
   [data-template="showcase"] .showcase-hero-copy {
     flex: 1;
-    max-width: 28rem;
+    max-width: 34rem;
   }
 }
 
@@ -113,12 +229,12 @@
     width: min(44%, 26rem);
   }
 
-  [data-template="showcase"] .showcase-hero-demo {
-    width: min(52%, 36rem);
+  [data-template="showcase"] .showcase-hero-demo-trigger {
+    width: min(50%, 32rem);
   }
 
   [data-template="showcase"] .showcase-hero-copy {
-    max-width: 32rem;
+    max-width: 38rem;
   }
 }
 
@@ -130,6 +246,43 @@
 
 [data-template="showcase"] .showcase-main > article.showcase-wide {
   width: min(100% - 2rem, var(--showcase-max));
+}
+
+[data-template="showcase"] .showcase-home-body.showcase-container {
+  width: min(100% - 2rem, var(--showcase-home-max));
+  padding-top: 2.5rem;
+}
+
+[data-template="showcase"] .showcase-home-body .content-columns--2 {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+[data-template="showcase"] .showcase-home-body .prose-content .content-columns {
+  margin-block: 1.25rem;
+}
+
+[data-template="showcase"] .showcase-home-body .prose-content > .content-columns:first-child {
+  margin-top: 0;
+}
+
+[data-template="showcase"] .showcase-home-body .prose-content :where(h2) {
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--color-text-muted);
+  margin-top: 4rem;
+  margin-bottom: 1rem;
+}
+
+[data-template="showcase"] .showcase-home-body .prose-content > :where(h2):first-child {
+  margin-top: 0;
+}
+
+[data-template="showcase"] .showcase-home-body .prose-content :where(h2) strong {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 [data-template="showcase"] .showcase-template-grid {
