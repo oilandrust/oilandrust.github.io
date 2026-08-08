@@ -12,12 +12,12 @@ description: >-
 
 ```bash
 npm run build
-# → sync content → next build → static files in out/
+# → lefolio build → sync content → next build → copies out/ to site root
 ```
 
-- **Static export:** `output: 'export'` in `next.config.mjs`
-- **CLI:** `scripts/lefolio.mjs build` runs sync then `next build`
-- **Artifact:** `out/` directory uploaded to GitHub Pages
+- **Runtime:** `/engine` (npm); CLI `lefolio build`
+- **Static export:** engine `next.config.mjs` (`output: 'export'`)
+- **Artifact:** `./out/` uploaded to GitHub Pages
 
 ## basePath (most common failure)
 

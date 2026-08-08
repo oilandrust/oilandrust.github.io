@@ -33,13 +33,13 @@ vault: ../..
 ```
 
 ```bash
-node scripts/lefolio.mjs dev --content ./Content --vault ~/Projects/Academic
+npx lefolio dev --content ./Content --vault ~/Projects/Academic
 ```
 
 ## CLI
 
 ```bash
-node scripts/lefolio.mjs sync|dev|build [--content <path>] [--vault <path>]
+npx lefolio sync|dev|build [--content <path>] [--vault <path>]
 ```
 
 | Env var | Purpose |
@@ -47,7 +47,7 @@ node scripts/lefolio.mjs sync|dev|build [--content <path>] [--vault <path>]
 | `LEFOLIO_CONTENT` | Site content folder |
 | `LEFOLIO_VAULT` | Obsidian vault root |
 
-Default content: `Content/` inside the engine repo.
+Default content: `./Content` in this site repo. Runtime is `/engine` (npm).
 
 ## Folder structure
 

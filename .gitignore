@@ -1,9 +1,11 @@
-node_modules
-.next
-out
-.content
-public/content-assets
-src/lib/content/content-version.ts
+node_modules/
+.next/
+out/
+.content/
+public/
+.lefolio/
 .DS_Store
 *.local
+.env
+*.tgz
 tsconfig.tsbuildinfo
